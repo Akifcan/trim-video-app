@@ -1,4 +1,4 @@
-import { View, Text, Pressable } from 'react-native';
+import { View, Text, Pressable, Image } from 'react-native';
 import { styled } from 'nativewind';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
@@ -11,6 +11,7 @@ import Animated, {
 const StyledView = styled(View);
 const StyledText = styled(Text);
 const StyledPressable = styled(Pressable);
+const StyledImage = styled(Image);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
 interface VideoCardProps {
@@ -19,6 +20,7 @@ interface VideoCardProps {
   description: string;
   duration: number;
   date: string;
+  thumbnailUri?: string;
   index: number;
   onPress: () => void;
 }
@@ -28,6 +30,7 @@ export default function VideoCard({
   description,
   duration,
   date,
+  thumbnailUri,
   index,
   onPress,
 }: VideoCardProps) {
@@ -57,8 +60,24 @@ export default function VideoCard({
       style={animatedStyle}
     >
       {/* Video Thumbnail Area */}
-      <StyledView className="w-full h-48 bg-gray-800 items-center justify-center">
-        <Ionicons name="play-circle-outline" size={64} color="#6B7280" />
+      <StyledView className="w-full h-48 bg-gray-800 items-center justify-center relative">
+        {thumbnailUri ? (
+          <>
+            <StyledImage
+              source={{ uri: thumbnailUri }}
+              className="w-full h-full"
+              resizeMode="cover"
+            />
+            {/* Play overlay */}
+            <StyledView className="absolute inset-0 items-center justify-center bg-black/30">
+              <StyledView className="bg-white/20 backdrop-blur-sm rounded-full p-4">
+                <Ionicons name="play" size={32} color="white" />
+              </StyledView>
+            </StyledView>
+          </>
+        ) : (
+          <Ionicons name="play-circle-outline" size={64} color="#6B7280" />
+        )}
       </StyledView>
 
       {/* Video Info */}

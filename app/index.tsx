@@ -1,16 +1,14 @@
-import { FlatList, ActivityIndicator, View, Text } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { styled } from 'nativewind';
-import VideoListHeader from '@/components/home/VideoListHeader';
-import VideoCard from '@/components/home/VideoCard';
-import EmptyState from '@/components/home/EmptyState';
 import AddButton from '@/components/home/AddButton';
-import { useQuery } from '@tanstack/react-query';
+import EmptyState from '@/components/home/EmptyState';
+import VideoCard from '@/components/home/VideoCard';
+import VideoListHeader from '@/components/home/VideoListHeader';
 import { getAllVideos } from '@/database/videoOperations';
-import { useFocusEffect } from 'expo-router';
+import { useQuery } from '@tanstack/react-query';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { styled } from 'nativewind';
 import { useCallback } from 'react';
-import { queryClient } from './_layout';
+import { ActivityIndicator, FlatList, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const StyledSafeAreaView = styled(SafeAreaView);
 const StyledView = styled(View);
@@ -39,7 +37,7 @@ export default function HomeScreen() {
         id: video.id.toString(),
         name: video.name,
         description: video.description,
-        duration: video.duration.toString(),
+        duration: Math.floor(video.duration).toString(),
         date: new Date(video.createdAt).toISOString().split('T')[0],
         thumbnailUri: video.thumbnailUri,
         videoUri: video.videoUri,
@@ -56,8 +54,9 @@ export default function HomeScreen() {
       id={item.id.toString()}
       name={item.name}
       description={item.description}
-      duration={item.duration}
+      duration={Math.floor(item.duration)}
       date={new Date(item.createdAt).toISOString().split('T')[0]}
+      thumbnailUri={item.thumbnailUri}
       index={index}
       onPress={() => handleVideoPress(item)}
     />
