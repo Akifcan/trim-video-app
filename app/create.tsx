@@ -12,6 +12,8 @@ import { useState } from 'react';
 import { Alert, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { createVideo } from '@/database/videoOperations';
+import { queryClient } from './_layout';
 
 const StyledSafeAreaView = styled(SafeAreaView);
 const StyledView = styled(View);
@@ -27,7 +29,7 @@ export default function CreateVideoScreen() {
   const [thumbnailUri, setThumbnailUri] = useState<string | null>(null);
   const [isMetadataValid, setIsMetadataValid] = useState<boolean>(false);
 
-  // Video trimming mutation
+  // Video trimming and saving mutation
   const trimMutation = useMutation({
     mutationFn: async (params: {
       videoUri: string;
@@ -35,32 +37,43 @@ export default function CreateVideoScreen() {
       endTime: number;
       name: string;
       description: string;
-      thumbnailUri: string | null;
+      thumbnailUri: string;
     }) => {
-      // Simulating video trimming - Replace with actual expo-trim-video implementation
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
       // TODO: Implement actual video trimming with expo-trim-video
-      // const trimmedVideo = await trimVideo({
+      // For now, we'll save the original video URI with trim metadata
+      // const trimmedVideoUri = await trimVideo({
       //   videoUri: params.videoUri,
       //   startTime: params.startTime,
       //   endTime: params.endTime,
       // });
 
+      // Save to SQLite database
+      const videoId = await createVideo({
+        name: params.name,
+        description: params.description,
+        videoUri: params.videoUri, // Replace with trimmedVideoUri when implemented
+        thumbnailUri: params.thumbnailUri,
+        duration: params.endTime - params.startTime,
+        startTime: params.startTime,
+        endTime: params.endTime,
+      });
+
       return {
-        id: Date.now().toString(),
+        id: videoId,
         name: params.name,
         description: params.description,
         duration: params.endTime - params.startTime,
-        date: new Date().toISOString().split('T')[0],
-        uri: params.videoUri, // Replace with trimmed video URI
+        videoUri: params.videoUri,
         thumbnailUri: params.thumbnailUri,
       };
     },
     onSuccess: (data) => {
+      // Invalidate queries to refresh the video list
+      queryClient.invalidateQueries({ queryKey: ['videos'] });
+
       Alert.alert(
         'Success',
-        'Video has been cropped and saved successfully!',
+        'Video has been saved successfully!',
         [
           {
             text: 'OK',
@@ -70,8 +83,8 @@ export default function CreateVideoScreen() {
       );
     },
     onError: (error) => {
-      Alert.alert('Error', 'Failed to process video. Please try again.');
-      console.error('Video trim error:', error);
+      Alert.alert('Error', 'Failed to save video. Please try again.');
+      console.error('Video save error:', error);
     },
   });
 
