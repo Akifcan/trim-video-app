@@ -21,6 +21,8 @@ declare global {
 
   interface VideoPlayerProps {
     duration: string;
+    videoUri?: string;
+    thumbnailUri?: string;
     onPlay?: () => void;
   }
 
@@ -72,4 +74,5 @@ declare global {
   }
 }
 
-export {};
+export { };
+

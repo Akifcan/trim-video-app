@@ -7,7 +7,7 @@ import { deleteVideo } from '@/database/videoOperations';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { styled } from 'nativewind';
 import { useState } from 'react';
-import { Alert, Linking, ScrollView, Share } from 'react-native';
+import { Alert, ScrollView, Share } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { queryClient } from './_layout';
 
@@ -30,26 +30,9 @@ export default function VideoDetailScreen() {
   };
 
   const handlePlay = () => {
-    // Navigate to full-screen video player or play inline
-    if (videoData.videoUri) {
-      // For now, we'll show an alert with video info
-      Alert.alert(
-        'Play Video',
-        `Playing: ${videoData.name}\nDuration: ${videoData.duration}s`,
-        [
-          {
-            text: 'Open Video',
-            onPress: () => {
-              // Try to open the video with system player
-              Linking.openURL(videoData.videoUri).catch(() => {
-                Alert.alert('Error', 'Cannot play video at this time');
-              });
-            },
-          },
-          { text: 'Cancel', style: 'cancel' },
-        ]
-      );
-    }
+    // Video playback is now handled directly in the VideoPlayer component
+    // This function can be used for additional actions if needed
+    console.log('Video play action triggered');
   };
 
   const handleShare = async () => {
@@ -116,7 +99,12 @@ export default function VideoDetailScreen() {
       <VideoDetailHeader onBack={() => router.back()} />
 
       <StyledScrollView className="flex-1" showsVerticalScrollIndicator={false}>
-        <VideoPlayer duration={videoData.duration} onPlay={handlePlay} />
+        <VideoPlayer 
+          duration={videoData.duration} 
+          videoUri={videoData.videoUri} 
+          thumbnailUri={videoData.thumbnailUri}
+          onPlay={handlePlay} 
+        />
         <VideoInfoSection name={videoData.name} description={videoData.description} />
         <VideoMetadata
           date={videoData.date}
