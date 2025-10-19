@@ -50,13 +50,14 @@ export default function HomeScreen() {
     console.log('Add new video');
   };
 
-  const renderVideoItem = ({ item }: { item: typeof mockVideos[0] }) => (
+  const renderVideoItem = ({ item, index }: { item: typeof mockVideos[0]; index: number }) => (
     <VideoCard
       id={item.id}
       name={item.name}
       description={item.description}
       duration={item.duration}
       date={item.date}
+      index={index}
       onPress={() => handleVideoPress(item)}
     />
   );

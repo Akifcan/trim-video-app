@@ -1,10 +1,17 @@
 import { View, Text, Pressable } from 'react-native';
 import { styled } from 'nativewind';
 import { Ionicons } from '@expo/vector-icons';
+import Animated, {
+  FadeInUp,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
 const StyledPressable = styled(Pressable);
+const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
 interface VideoCardProps {
   id: string;
@@ -12,6 +19,7 @@ interface VideoCardProps {
   description: string;
   duration: number;
   date: string;
+  index: number;
   onPress: () => void;
 }
 
@@ -20,12 +28,33 @@ export default function VideoCard({
   description,
   duration,
   date,
+  index,
   onPress,
 }: VideoCardProps) {
+  const scale = useSharedValue(1);
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ scale: scale.value }],
+    };
+  });
+
+  const handlePressIn = () => {
+    scale.value = withSpring(0.95, { damping: 10, stiffness: 300 });
+  };
+
+  const handlePressOut = () => {
+    scale.value = withSpring(1, { damping: 10, stiffness: 300 });
+  };
+
   return (
-    <StyledPressable
+    <AnimatedPressable
       className="bg-gray-900 rounded-xl mb-4 overflow-hidden border border-gray-800"
       onPress={onPress}
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      entering={FadeInUp.delay(index * 100).duration(600).springify()}
+      style={animatedStyle}
     >
       {/* Video Thumbnail Area */}
       <StyledView className="w-full h-48 bg-gray-800 items-center justify-center">
@@ -53,6 +82,6 @@ export default function VideoCard({
           <StyledText className="text-gray-500 text-xs ml-1">{date}</StyledText>
         </StyledView>
       </StyledView>
-    </StyledPressable>
+    </AnimatedPressable>
   );
 }
