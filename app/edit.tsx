@@ -5,7 +5,6 @@ import VideoScrubber from '@/components/create/VideoScrubber';
 import VideoDetailHeader from '@/components/video/VideoDetailHeader';
 import { getVideoById, updateVideo } from '@/database/videoOperations';
 import { validateMetadata } from '@/utils/validation';
-import { trimVideoWithExpoAV } from '@/utils/videoTrimming';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -64,20 +63,13 @@ export default function EditVideoScreen() {
       description: string;
       thumbnailUri: string;
     }) => {
-      // Trim the video using our custom trimming function
-      const trimResult = await trimVideoWithExpoAV({
-        videoUri: params.videoUri,
-        startTime: params.startTime,
-        endTime: params.endTime,
-      });
-
-      // Update video in SQLite database with trimmed video
+      // Update video in SQLite database with original video
       await updateVideo(videoId, {
         name: params.name,
         description: params.description,
-        videoUri: trimResult.trimmedVideoUri,
-        thumbnailUri: trimResult.thumbnailUri,
-        duration: trimResult.duration,
+        videoUri: params.videoUri,
+        thumbnailUri: params.thumbnailUri,
+        duration: params.endTime - params.startTime,
         startTime: params.startTime,
         endTime: params.endTime,
       });
@@ -86,9 +78,9 @@ export default function EditVideoScreen() {
         id: videoId,
         name: params.name,
         description: params.description,
-        duration: trimResult.duration,
-        videoUri: trimResult.trimmedVideoUri,
-        thumbnailUri: trimResult.thumbnailUri,
+        duration: params.endTime - params.startTime,
+        videoUri: params.videoUri,
+        thumbnailUri: params.thumbnailUri,
       };
     },
     onSuccess: (data) => {

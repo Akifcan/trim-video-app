@@ -1,11 +1,12 @@
-import { View, Text, Pressable, Image } from 'react-native';
-import { styled } from 'nativewind';
 import { Ionicons } from '@expo/vector-icons';
+import { styled } from 'nativewind';
+import { useState } from 'react';
+import { Image, Pressable, Text, View } from 'react-native';
 import Animated, {
-  FadeInUp,
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
+    FadeInUp,
+    useAnimatedStyle,
+    useSharedValue,
+    withSpring,
 } from 'react-native-reanimated';
 
 const StyledView = styled(View);
@@ -16,6 +17,7 @@ const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
 export default function VideoCard({ video, index, onPress }: VideoCardProps) {
   const scale = useSharedValue(1);
+  const [imageError, setImageError] = useState(false);
 
   // Data transformations
   const formattedDuration = Math.floor(video.duration);
@@ -54,12 +56,13 @@ export default function VideoCard({ video, index, onPress }: VideoCardProps) {
     >
       {/* Video Thumbnail Area */}
       <StyledView className="w-full h-48 bg-gray-800 items-center justify-center relative">
-        {video.thumbnailUri ? (
+        {video.thumbnailUri && !imageError ? (
           <>
             <StyledImage
               source={{ uri: video.thumbnailUri }}
               className="w-full h-full"
               resizeMode="cover"
+              onError={() => setImageError(true)}
             />
             {/* Play overlay */}
             <StyledView className="absolute inset-0 items-center justify-center bg-black/30">
@@ -69,7 +72,17 @@ export default function VideoCard({ video, index, onPress }: VideoCardProps) {
             </StyledView>
           </>
         ) : (
-          <Ionicons name="play-circle-outline" size={64} color="#6B7280" />
+          <StyledView className="w-full h-full items-center justify-center bg-gradient-to-br from-gray-700 to-gray-900">
+            <StyledView className="items-center">
+              <Ionicons name="videocam-outline" size={48} color="#9CA3AF" />
+              <StyledText className="text-gray-400 text-sm mt-2 font-medium">
+                Video Thumbnail
+              </StyledText>
+              <StyledView className="mt-4 bg-white/10 backdrop-blur-sm rounded-full p-3">
+                <Ionicons name="play" size={24} color="white" />
+              </StyledView>
+            </StyledView>
+          </StyledView>
         )}
       </StyledView>
 

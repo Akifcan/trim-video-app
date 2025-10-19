@@ -5,7 +5,6 @@ import VideoScrubber from '@/components/create/VideoScrubber';
 import VideoDetailHeader from '@/components/video/VideoDetailHeader';
 import { createVideo } from '@/database/videoOperations';
 import { validateMetadata } from '@/utils/validation';
-import { trimVideoWithExpoAV } from '@/utils/videoTrimming';
 import { useMutation } from '@tanstack/react-query';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
@@ -30,8 +29,8 @@ export default function CreateVideoScreen() {
   const [thumbnailUri, setThumbnailUri] = useState<string | null>(null);
   const [isMetadataValid, setIsMetadataValid] = useState<boolean>(false);
 
-  // Video trimming and saving mutation
-  const trimMutation = useMutation({
+  // Video saving mutation
+  const saveMutation = useMutation({
     mutationFn: async (params: {
       videoUri: string;
       startTime: number;
@@ -40,20 +39,13 @@ export default function CreateVideoScreen() {
       description: string;
       thumbnailUri: string;
     }) => {
-      // Trim the video using our custom trimming function
-      const trimResult = await trimVideoWithExpoAV({
-        videoUri: params.videoUri,
-        startTime: params.startTime,
-        endTime: params.endTime,
-      });
-
-      // Save to SQLite database with trimmed video
+      // Save original video to SQLite database
       const videoId = await createVideo({
         name: params.name,
         description: params.description,
-        videoUri: trimResult.trimmedVideoUri,
-        thumbnailUri: trimResult.thumbnailUri,
-        duration: trimResult.duration,
+        videoUri: params.videoUri,
+        thumbnailUri: params.thumbnailUri,
+        duration: params.endTime - params.startTime,
         startTime: params.startTime,
         endTime: params.endTime,
       });
@@ -62,9 +54,9 @@ export default function CreateVideoScreen() {
         id: videoId,
         name: params.name,
         description: params.description,
-        duration: trimResult.duration,
-        videoUri: trimResult.trimmedVideoUri,
-        thumbnailUri: trimResult.thumbnailUri,
+        duration: params.endTime - params.startTime,
+        videoUri: params.videoUri,
+        thumbnailUri: params.thumbnailUri,
       };
     },
     onSuccess: (data) => {
@@ -152,7 +144,7 @@ export default function CreateVideoScreen() {
       }
 
       
-      trimMutation.mutate({
+      saveMutation.mutate({
         videoUri,
         startTime,
         endTime,
@@ -230,7 +222,7 @@ export default function CreateVideoScreen() {
             onSelectVideo={selectVideo}
             onCropVideo={handleCropVideo}
             isVideoSelected={videoUri !== null}
-            isProcessing={trimMutation.isPending}
+            isProcessing={saveMutation.isPending}
             canCrop={canCrop}
           />
         </StyledView>
