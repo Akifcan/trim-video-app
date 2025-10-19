@@ -8,11 +8,6 @@ const StyledText = styled(Text);
 const AnimatedView = Animated.createAnimatedComponent(StyledView);
 const AnimatedText = Animated.createAnimatedComponent(StyledText);
 
-interface VideoInfoSectionProps {
-  name: string;
-  description: string;
-}
-
 export default function VideoInfoSection({ name, description }: VideoInfoSectionProps) {
   return (
     <StyledView className="p-5">

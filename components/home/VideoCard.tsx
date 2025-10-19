@@ -14,17 +14,6 @@ const StyledPressable = styled(Pressable);
 const StyledImage = styled(Image);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
-interface VideoCardProps {
-  id: string;
-  name: string;
-  description: string;
-  duration: number;
-  date: string;
-  thumbnailUri?: string;
-  index: number;
-  onPress: () => void;
-}
-
 export default function VideoCard({
   name,
   description,

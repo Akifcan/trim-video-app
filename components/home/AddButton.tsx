@@ -14,10 +14,6 @@ import { useEffect } from 'react';
 const StyledPressable = styled(Pressable);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
-interface AddButtonProps {
-  onPress: () => void;
-}
-
 export default function AddButton({ onPress }: AddButtonProps) {
   const scale = useSharedValue(0);
   const rotation = useSharedValue(0);

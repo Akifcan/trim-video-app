@@ -7,10 +7,6 @@ const StyledText = styled(Text);
 const AnimatedView = Animated.createAnimatedComponent(StyledView);
 const AnimatedText = Animated.createAnimatedComponent(StyledText);
 
-interface VideoListHeaderProps {
-  videoCount: number;
-}
-
 export default function VideoListHeader({ videoCount }: VideoListHeaderProps) {
   return (
     <AnimatedView

@@ -1,4 +1,4 @@
-import { getDatabase, VideoRecord, NewVideoData } from './db';
+import { getDatabase } from './db';
 
 export const createVideo = async (videoData: NewVideoData): Promise<number> => {
   const db = await getDatabase();

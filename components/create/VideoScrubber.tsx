@@ -8,14 +8,6 @@ const StyledView = styled(View);
 const StyledText = styled(Text);
 const AnimatedView = Animated.createAnimatedComponent(StyledView);
 
-interface VideoScrubberProps {
-  startTime: number;
-  endTime: number;
-  maxDuration: number;
-  onStartTimeChange: (value: number) => void;
-  onEndTimeChange: (value: number) => void;
-}
-
 export default function VideoScrubber({
   startTime,
   endTime,

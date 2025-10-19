@@ -16,10 +16,6 @@ const AnimatedView = Animated.createAnimatedComponent(StyledView);
 const AnimatedText = Animated.createAnimatedComponent(StyledText);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
-interface VideoDetailHeaderProps {
-  onBack: () => void;
-}
-
 export default function VideoDetailHeader({ onBack }: VideoDetailHeaderProps) {
   const scale = useSharedValue(1);
 

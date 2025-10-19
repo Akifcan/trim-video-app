@@ -15,16 +15,6 @@ const AnimatedView = Animated.createAnimatedComponent(StyledView);
 const AnimatedText = Animated.createAnimatedComponent(StyledText);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
-interface MetadataFormProps {
-  name: string;
-  description: string;
-  thumbnailUri: string | null;
-  onNameChange: (value: string) => void;
-  onDescriptionChange: (value: string) => void;
-  onThumbnailChange: (uri: string | null) => void;
-  onValidationChange?: (isValid: boolean) => void;
-}
-
 export default function MetadataForm({
   name,
   description,

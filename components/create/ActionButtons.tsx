@@ -14,14 +14,6 @@ const StyledPressable = styled(Pressable);
 const AnimatedView = Animated.createAnimatedComponent(StyledView);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
-interface ActionButtonsProps {
-  onSelectVideo: () => void;
-  onCropVideo: () => void;
-  isVideoSelected: boolean;
-  isProcessing: boolean;
-  canCrop: boolean;
-}
-
 export default function ActionButtons({
   onSelectVideo,
   onCropVideo,

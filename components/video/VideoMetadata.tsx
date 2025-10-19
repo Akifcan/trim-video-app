@@ -7,12 +7,6 @@ const StyledView = styled(View);
 const StyledText = styled(Text);
 const AnimatedView = Animated.createAnimatedComponent(StyledView);
 
-interface VideoMetadataProps {
-  date: string;
-  duration: string;
-  id: string;
-}
-
 export default function VideoMetadata({ date, duration, id }: VideoMetadataProps) {
   return (
     <AnimatedView

@@ -37,24 +37,4 @@ const initializeDatabase = async (database: SQLite.SQLiteDatabase) => {
   }
 };
 
-export interface VideoRecord {
-  id: number;
-  name: string;
-  description: string;
-  videoUri: string;
-  thumbnailUri: string;
-  duration: number;
-  startTime: number;
-  endTime: number;
-  createdAt: string;
-}
-
-export interface NewVideoData {
-  name: string;
-  description: string;
-  videoUri: string;
-  thumbnailUri: string;
-  duration: number;
-  startTime: number;
-  endTime: number;
-}
+// Types are now globally declared in @types/database.d.ts

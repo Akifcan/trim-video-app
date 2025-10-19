@@ -14,11 +14,6 @@ const StyledPressable = styled(Pressable);
 const AnimatedView = Animated.createAnimatedComponent(StyledView);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
-interface VideoActionsProps {
-  onShare?: () => void;
-  onDelete?: () => void;
-}
-
 export default function VideoActions({ onShare, onDelete }: VideoActionsProps) {
   const shareScale = useSharedValue(1);
   const deleteScale = useSharedValue(1);

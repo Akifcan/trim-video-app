@@ -9,10 +9,6 @@ const StyledView = styled(View);
 const StyledText = styled(Text);
 const AnimatedView = Animated.createAnimatedComponent(StyledView);
 
-interface VideoPreviewProps {
-  videoUri: string | null;
-}
-
 export default function VideoPreview({ videoUri }: VideoPreviewProps) {
   const videoRef = useRef<Video>(null);
 

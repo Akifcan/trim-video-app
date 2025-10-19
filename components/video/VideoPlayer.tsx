@@ -19,11 +19,6 @@ const StyledPressable = styled(Pressable);
 const AnimatedView = Animated.createAnimatedComponent(StyledView);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
-interface VideoPlayerProps {
-  duration: string;
-  onPlay?: () => void;
-}
-
 export default function VideoPlayer({ duration, onPlay }: VideoPlayerProps) {
   const scale = useSharedValue(1);
   const pulseScale = useSharedValue(1);

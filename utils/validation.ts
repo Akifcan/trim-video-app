@@ -16,12 +16,7 @@ export const videoMetadataSchema = Yup.object().shape({
     .optional(),
 });
 
-export type VideoMetadata = Yup.InferType<typeof videoMetadataSchema>;
-
-export interface ValidationError {
-  field: 'name' | 'description';
-  message: string;
-}
+// Types are now globally declared in @types/validation.d.ts
 
 export const validateField = async (
   field: 'name' | 'description',
