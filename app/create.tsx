@@ -121,7 +121,6 @@ export default function CreateVideoScreen() {
 
   const handleCropVideo = async () => {
     try {
-      console.log('Starting video crop process...', { videoUri, startTime, endTime, name, description });
       
       if (!videoUri) {
         Alert.alert('Error', 'Please select a video first');
@@ -152,7 +151,6 @@ export default function CreateVideoScreen() {
         return;
       }
 
-      console.log('All validations passed, starting mutation...');
       
       trimMutation.mutate({
         videoUri,

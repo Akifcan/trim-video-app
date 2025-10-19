@@ -29,12 +29,6 @@ export default function VideoDetailScreen() {
     thumbnailUri: params.thumbnailUri as string,
   };
 
-  const handlePlay = () => {
-    // Video playback is now handled directly in the VideoPlayer component
-    // This function can be used for additional actions if needed
-    console.log('Video play action triggered');
-  };
-
   const handleEdit = () => {
     router.push({
       pathname: '/edit',
@@ -57,15 +51,6 @@ export default function VideoDetailScreen() {
         url: videoData.videoUri, // On iOS, this will share the file
       });
 
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-          console.log('Shared with activity type:', result.activityType);
-        } else {
-          console.log('Video shared successfully');
-        }
-      } else if (result.action === Share.dismissedAction) {
-        console.log('Share dismissed');
-      }
     } catch (error) {
       console.error('Share error:', error);
       Alert.alert('Error', 'Failed to share video');
@@ -117,7 +102,6 @@ export default function VideoDetailScreen() {
           duration={videoData.duration} 
           videoUri={videoData.videoUri} 
           thumbnailUri={videoData.thumbnailUri}
-          onPlay={handlePlay} 
         />
         <VideoInfoSection name={videoData.name} description={videoData.description} />
         <VideoMetadata

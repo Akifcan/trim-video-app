@@ -1,3 +1,4 @@
+import * as VideoTrimmer from 'expo-trim-video';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 
 export interface TrimVideoOptions {
@@ -53,7 +54,6 @@ export const trimVideoWithExpoAV = async (options: TrimVideoOptions): Promise<Tr
   const { videoUri, startTime, endTime } = options;
   
   try {
-    console.log('Starting video trimming process...', { videoUri, startTime, endTime });
     
     // Validate inputs
     if (!videoUri) {
@@ -64,35 +64,38 @@ export const trimVideoWithExpoAV = async (options: TrimVideoOptions): Promise<Tr
       throw new Error('Invalid time range: startTime must be >= 0 and endTime must be > startTime');
     }
 
-    console.log('Generating thumbnail...');
 
-    // Generate thumbnail
+    // Use expo-trim-video to actually trim the video
+    const trimResult = await VideoTrimmer.trimVideo({
+      uri: videoUri,
+      start: startTime * 1000, // Convert to milliseconds
+      end: endTime * 1000, // Convert to milliseconds
+    });
+
+
+    // Generate thumbnail for the trimmed video
     let thumbnailResult;
     try {
-      thumbnailResult = await VideoThumbnails.getThumbnailAsync(videoUri, {
-        time: startTime * 1000, // Convert to milliseconds
+      thumbnailResult = await VideoThumbnails.getThumbnailAsync(trimResult.uri, {
+        time: 0, // Use start of trimmed video for thumbnail
         quality: 0.8,
       });
-      console.log('Thumbnail generated successfully:', thumbnailResult.uri);
     } catch (thumbnailError) {
       console.warn('Failed to generate thumbnail, using fallback:', thumbnailError);
-      // Fallback: use the original video URI as thumbnail
-      thumbnailResult = { uri: videoUri };
+      // Fallback: use the trimmed video URI as thumbnail
+      thumbnailResult = { uri: trimResult.uri };
     }
 
     const duration = endTime - startTime;
 
-    console.log('Video trimming completed successfully (using original video with metadata)');
 
-    // For now, return the original video URI with trim metadata
-    // In a real implementation, you would create a trimmed video file
     return {
-      trimmedVideoUri: videoUri, // Using original video for now
+      trimmedVideoUri: trimResult.uri,
       thumbnailUri: thumbnailResult.uri,
       duration,
     };
   } catch (error) {
-    console.error('Error trimming video with Expo AV:', error);
+    console.error('Error trimming video with expo-trim-video:', error);
     const errorMessage = error instanceof Error ? error.message : 'Unknown trimming error';
     throw new Error(`Failed to trim video: ${errorMessage}`);
   }

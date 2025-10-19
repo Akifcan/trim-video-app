@@ -19,7 +19,6 @@ export const createVideo = async (videoData: NewVideoData): Promise<number> => {
       ]
     );
 
-    console.log('Video created with ID:', result.lastInsertRowId);
     return result.lastInsertRowId;
   } catch (error) {
     console.error('Error creating video:', error);
@@ -108,7 +107,6 @@ export const updateVideo = async (
       values
     );
 
-    console.log('Video updated:', id);
   } catch (error) {
     console.error('Error updating video:', error);
     throw error;
@@ -120,7 +118,6 @@ export const deleteVideo = async (id: number): Promise<void> => {
 
   try {
     await db.runAsync('DELETE FROM videos WHERE id = ?', [id]);
-    console.log('Video deleted:', id);
   } catch (error) {
     console.error('Error deleting video:', error);
     throw error;
@@ -132,7 +129,6 @@ export const deleteAllVideos = async (): Promise<void> => {
 
   try {
     await db.runAsync('DELETE FROM videos');
-    console.log('All videos deleted');
   } catch (error) {
     console.error('Error deleting all videos:', error);
     throw error;
