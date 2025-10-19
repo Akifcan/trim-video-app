@@ -14,16 +14,16 @@ const StyledPressable = styled(Pressable);
 const StyledImage = styled(Image);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
-export default function VideoCard({
-  name,
-  description,
-  duration,
-  date,
-  thumbnailUri,
-  index,
-  onPress,
-}: VideoCardProps) {
+export default function VideoCard({ video, index, onPress }: VideoCardProps) {
   const scale = useSharedValue(1);
+
+  // Data transformations
+  const formattedDuration = Math.floor(video.duration);
+  const formattedDate = new Date(video.createdAt).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -39,10 +39,14 @@ export default function VideoCard({
     scale.value = withSpring(1, { damping: 10, stiffness: 300 });
   };
 
+  const handlePress = () => {
+    onPress(video);
+  };
+
   return (
     <AnimatedPressable
       className="bg-gray-900 rounded-xl mb-4 overflow-hidden border border-gray-800"
-      onPress={onPress}
+      onPress={handlePress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       entering={FadeInUp.delay(index * 100).duration(600).springify()}
@@ -50,10 +54,10 @@ export default function VideoCard({
     >
       {/* Video Thumbnail Area */}
       <StyledView className="w-full h-48 bg-gray-800 items-center justify-center relative">
-        {thumbnailUri ? (
+        {video.thumbnailUri ? (
           <>
             <StyledImage
-              source={{ uri: thumbnailUri }}
+              source={{ uri: video.thumbnailUri }}
               className="w-full h-full"
               resizeMode="cover"
             />
@@ -73,21 +77,21 @@ export default function VideoCard({
       <StyledView className="p-4">
         <StyledView className="flex-row items-center justify-between mb-2">
           <StyledText className="text-white text-lg font-bold flex-1">
-            {name}
+            {video.name}
           </StyledText>
           <StyledView className="flex-row items-center bg-gray-800 px-2 py-1 rounded">
             <Ionicons name="time-outline" size={14} color="#9CA3AF" />
-            <StyledText className="text-gray-400 text-xs ml-1">{duration}s</StyledText>
+            <StyledText className="text-gray-400 text-xs ml-1">{formattedDuration}s</StyledText>
           </StyledView>
         </StyledView>
 
         <StyledText className="text-gray-400 text-sm mb-2" numberOfLines={2}>
-          {description}
+          {video.description}
         </StyledText>
 
         <StyledView className="flex-row items-center">
           <Ionicons name="calendar-outline" size={14} color="#6B7280" />
-          <StyledText className="text-gray-500 text-xs ml-1">{date}</StyledText>
+          <StyledText className="text-gray-500 text-xs ml-1">{formattedDate}</StyledText>
         </StyledView>
       </StyledView>
     </AnimatedPressable>

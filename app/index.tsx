@@ -30,7 +30,7 @@ export default function HomeScreen() {
     }, [refetch])
   );
 
-  const handleVideoPress = (video: typeof videos[0]) => {
+  const handleVideoPress = (video: VideoRecord) => {
     router.push({
       pathname: '/video',
       params: {
@@ -49,17 +49,8 @@ export default function HomeScreen() {
     router.push('/create');
   };
 
-  const renderVideoItem = ({ item, index }: { item: typeof videos[0]; index: number }) => (
-    <VideoCard
-      id={item.id.toString()}
-      name={item.name}
-      description={item.description}
-      duration={Math.floor(item.duration)}
-      date={new Date(item.createdAt).toISOString().split('T')[0]}
-      thumbnailUri={item.thumbnailUri}
-      index={index}
-      onPress={() => handleVideoPress(item)}
-    />
+  const renderVideoItem = ({ item, index }: { item: VideoRecord; index: number }) => (
+    <VideoCard video={item} index={index} onPress={handleVideoPress} />
   );
 
   if (isLoading) {

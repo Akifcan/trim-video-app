@@ -5,14 +5,9 @@ declare global {
   }
 
   interface VideoCardProps {
-    id: string;
-    name: string;
-    description: string;
-    duration: number;
-    date: string;
-    thumbnailUri?: string;
+    video: VideoRecord;
     index: number;
-    onPress: () => void;
+    onPress: (video: VideoRecord) => void;
   }
 
   interface AddButtonProps {
