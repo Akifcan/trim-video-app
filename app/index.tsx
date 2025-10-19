@@ -46,8 +46,7 @@ export default function HomeScreen() {
   };
 
   const handleAddPress = () => {
-    // TODO: Navigate to add video screen
-    console.log('Add new video');
+    router.push('/create');
   };
 
   const renderVideoItem = ({ item, index }: { item: typeof mockVideos[0]; index: number }) => (
