@@ -23,21 +23,9 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
-          name="profile"
+          name="video"
           options={{
-            title: 'Profile',
-          }}
-        />
-        <Stack.Screen
-          name="settings"
-          options={{
-            title: 'Settings',
-          }}
-        />
-        <Stack.Screen
-          name="about"
-          options={{
-            title: 'About',
+            headerShown: false,
           }}
         />
       </Stack>
