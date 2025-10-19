@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { View, ScrollView, Alert } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { styled } from 'nativewind';
-import * as ImagePicker from 'expo-image-picker';
-import { useMutation } from '@tanstack/react-query';
-import VideoDetailHeader from '@/components/video/VideoDetailHeader';
+import ActionButtons from '@/components/create/ActionButtons';
+import MetadataForm from '@/components/create/MetadataForm';
 import VideoPreview from '@/components/create/VideoPreview';
 import VideoScrubber from '@/components/create/VideoScrubber';
-import MetadataForm from '@/components/create/MetadataForm';
-import ActionButtons from '@/components/create/ActionButtons';
+import VideoDetailHeader from '@/components/video/VideoDetailHeader';
 import { validateMetadata } from '@/utils/validation';
+import { useMutation } from '@tanstack/react-query';
+import * as ImagePicker from 'expo-image-picker';
+import { useRouter } from 'expo-router';
+import { styled } from 'nativewind';
+import { useState } from 'react';
+import { Alert, ScrollView, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const StyledScrollView = styled(ScrollView);
 const StyledSafeAreaView = styled(SafeAreaView);
@@ -24,6 +24,7 @@ export default function CreateVideoScreen() {
   const [endTime, setEndTime] = useState<number>(5);
   const [name, setName] = useState<string>('');
   const [description, setDescription] = useState<string>('');
+  const [thumbnailUri, setThumbnailUri] = useState<string | null>(null);
   const [isMetadataValid, setIsMetadataValid] = useState<boolean>(false);
 
   // Video trimming mutation
@@ -34,6 +35,7 @@ export default function CreateVideoScreen() {
       endTime: number;
       name: string;
       description: string;
+      thumbnailUri: string | null;
     }) => {
       // Simulating video trimming - Replace with actual expo-trim-video implementation
       await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -52,6 +54,7 @@ export default function CreateVideoScreen() {
         duration: params.endTime - params.startTime,
         date: new Date().toISOString().split('T')[0],
         uri: params.videoUri, // Replace with trimmed video URI
+        thumbnailUri: params.thumbnailUri,
       };
     },
     onSuccess: (data) => {
@@ -106,6 +109,11 @@ export default function CreateVideoScreen() {
       return;
     }
 
+    if (!thumbnailUri) {
+      Alert.alert('Error', 'Please select a thumbnail image');
+      return;
+    }
+
     // Validate metadata using Yup
     const validationErrors = await validateMetadata(name, description);
     if (validationErrors.length > 0) {
@@ -131,6 +139,7 @@ export default function CreateVideoScreen() {
       endTime,
       name: name.trim(),
       description: description.trim(),
+      thumbnailUri,
     });
   };
 
@@ -157,7 +166,7 @@ export default function CreateVideoScreen() {
       <VideoDetailHeader onBack={() => router.back()} />
 
       <StyledScrollView
-        className="flex-1"
+        className='flex flex-col gap-5'
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ padding: 20 }}
       >
@@ -181,8 +190,10 @@ export default function CreateVideoScreen() {
             <MetadataForm
               name={name}
               description={description}
+              thumbnailUri={thumbnailUri}
               onNameChange={setName}
               onDescriptionChange={setDescription}
+              onThumbnailChange={setThumbnailUri}
               onValidationChange={handleValidationChange}
             />
           )}
