@@ -9,10 +9,10 @@ import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { styled } from 'nativewind';
 import { useState } from 'react';
-import { Alert, ScrollView, View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
-const StyledScrollView = styled(ScrollView);
 const StyledSafeAreaView = styled(SafeAreaView);
 const StyledView = styled(View);
 
@@ -165,10 +165,14 @@ export default function CreateVideoScreen() {
     <StyledSafeAreaView className="flex-1 bg-black">
       <VideoDetailHeader onBack={() => router.back()} />
 
-      <StyledScrollView
-        className='flex flex-col gap-5'
-        showsVerticalScrollIndicator={false}
+      <KeyboardAwareScrollView
+        style={{ flex: 1 }}
         contentContainerStyle={{ padding: 20 }}
+        showsVerticalScrollIndicator={false}
+        enableOnAndroid={true}
+        enableAutomaticScroll={true}
+        extraScrollHeight={20}
+        keyboardShouldPersistTaps="handled"
       >
         {/* Video Preview */}
         <VideoPreview videoUri={videoUri} />
@@ -207,7 +211,7 @@ export default function CreateVideoScreen() {
             canCrop={canCrop}
           />
         </StyledView>
-      </StyledScrollView>
+      </KeyboardAwareScrollView>
     </StyledSafeAreaView>
   );
 }

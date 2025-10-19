@@ -1,8 +1,8 @@
-import { View, Text } from 'react-native';
-import { styled } from 'nativewind';
 import { Ionicons } from '@expo/vector-icons';
-import Animated, { FadeInUp } from 'react-native-reanimated';
 import Slider from '@react-native-community/slider';
+import { styled } from 'nativewind';
+import { Text, View } from 'react-native';
+import Animated, { FadeInUp } from 'react-native-reanimated';
 
 const StyledView = styled(View);
 const StyledText = styled(Text);
@@ -27,7 +27,7 @@ export default function VideoScrubber({
 
   return (
     <AnimatedView
-      className="bg-gray-900 rounded-xl p-5 border border-gray-800"
+      className="bg-gray-900 rounded-xl p-5 border border-gray-800 mt-[30px]"
       entering={FadeInUp.delay(200).duration(600)}
     >
       <StyledView className="flex-row items-center mb-4">
