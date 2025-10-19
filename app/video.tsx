@@ -35,6 +35,20 @@ export default function VideoDetailScreen() {
     console.log('Video play action triggered');
   };
 
+  const handleEdit = () => {
+    router.push({
+      pathname: '/edit',
+      params: {
+        id: videoData.id,
+        name: videoData.name,
+        description: videoData.description,
+        duration: videoData.duration,
+        videoUri: videoData.videoUri,
+        thumbnailUri: videoData.thumbnailUri,
+      },
+    });
+  };
+
   const handleShare = async () => {
     try {
       const result = await Share.share({
@@ -113,7 +127,7 @@ export default function VideoDetailScreen() {
         />
       </StyledScrollView>
 
-      <VideoActions onShare={handleShare} onDelete={handleDelete} />
+      <VideoActions onShare={handleShare} onEdit={handleEdit} onDelete={handleDelete} />
     </StyledSafeAreaView>
   );
 }

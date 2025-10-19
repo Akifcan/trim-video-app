@@ -39,6 +39,7 @@ declare global {
 
   interface VideoActionsProps {
     onShare?: () => void;
+    onEdit?: () => void;
     onDelete?: () => void;
   }
 
@@ -71,6 +72,7 @@ declare global {
     isVideoSelected: boolean;
     isProcessing: boolean;
     canCrop: boolean;
+    buttonText?: string;
   }
 }
 

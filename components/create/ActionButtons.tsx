@@ -1,6 +1,6 @@
-import { View, Text, Pressable, ActivityIndicator } from 'react-native';
-import { styled } from 'nativewind';
 import { Ionicons } from '@expo/vector-icons';
+import { styled } from 'nativewind';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import Animated, {
   FadeInUp,
   useAnimatedStyle,
@@ -20,6 +20,7 @@ export default function ActionButtons({
   isVideoSelected,
   isProcessing,
   canCrop,
+  buttonText = "Crop & Save Video",
 }: ActionButtonsProps) {
   const selectScale = useSharedValue(1);
   const cropScale = useSharedValue(1);
@@ -99,7 +100,7 @@ export default function ActionButtons({
               <>
                 <Ionicons name="checkmark-circle-outline" size={24} color="white" />
                 <StyledText className="text-white text-base font-semibold ml-2">
-                  Crop & Save Video
+                  {buttonText}
                 </StyledText>
               </>
             )}

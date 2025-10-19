@@ -21,7 +21,7 @@ const StyledImage = styled(Image);
 const AnimatedView = Animated.createAnimatedComponent(StyledView);
 const AnimatedPressable = Animated.createAnimatedComponent(StyledPressable);
 
-export default function VideoPlayer({ duration, videoUri, thumbnailUri, onPlay }: VideoPlayerProps) {
+export default function VideoPlayer({ duration, videoUri, onPlay }: VideoPlayerProps) {
   const scale = useSharedValue(1);
   const pulseScale = useSharedValue(1);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -96,17 +96,6 @@ export default function VideoPlayer({ duration, videoUri, thumbnailUri, onPlay }
               onPlaybackStatusUpdate={onPlaybackStatusUpdate}
             />
           </StyledPressable>
-          
-          {/* Thumbnail overlay when not playing */}
-          {!isPlaying && thumbnailUri && (
-            <StyledView className="absolute inset-0">
-              <StyledImage
-                source={{ uri: thumbnailUri }}
-                className="w-full h-full"
-                resizeMode="cover"
-              />
-            </StyledView>
-          )}
           
           {showControls && (
             <AnimatedView 
